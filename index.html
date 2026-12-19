@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ko" class="locked">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>H4N’s Prominence II RPG — 서버 안내</title>
+<meta name="description" content="H4N RPG SERVER의 Prominence II 한국어 클라이언트 팩 다운로드, 접속 사양 및 설치 방법">
+<link rel="icon" href="assets/crest.svg">
+<link rel="stylesheet" href="style.css">
+<script src="links.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<section id="gate" aria-labelledby="question">
+<p id="question">더 넓은 광활한 세계로... <span>입장하시겠습니까?</span></p>
+<button type="button" id="enter" class="get">입장하기</button>
+</section>
+<div id="site">
+<a class="skip" href="#packs">팩 다운로드로 바로가기</a>
+<header>
+<a href="#home" class="brand" title="인트로 다시 보기" aria-label="H4N’s Prominence II RPG 홈"><img src="assets/logo.webp" alt="H4N's Prominence II RPG"></a>
+<nav aria-label="주요 메뉴"><a href="#home" aria-current="location">홈</a><a href="#access">서버 접속</a><a href="#packs">팩 다운로드</a><a href="#field">모험 수첩</a><a href="#atlas">도감</a><button id="replay" title="전체 모션그래픽 다시 보기">다시 보기</button></nav>
+<button id="sound" title="The Hero’s Ascent" aria-label="배경 음악" aria-pressed="false"><i><b></b><b></b><b></b><b></b><b></b></i><span>SOUND OFF</span></button>
+</header>
+<div class="art" aria-hidden="true">
+<div class="world">
+<div class="sky"></div>
+<svg class="arc" viewBox="0 0 1600 360" preserveAspectRatio="none">
+<defs>
+<linearGradient id="rim"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".31" stop-color="#fff" stop-opacity=".4"/><stop offset=".5" stop-color="#ffe3aa"/><stop offset=".69" stop-color="#fff" stop-opacity=".4"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<path id="edge" d="M0 160Q800 -160 1600 160"/>
+</defs>
+<path d="M0 160Q800 -160 1600 160V360H0Z" fill="black"/>
+<g stroke="url(#rim)" fill="none"><use href="#edge" stroke-width="9" opacity=".35" style="filter:blur(7px)"/><use href="#edge" stroke-width="1.4"/></g></svg>
+<div class="sun"></div>
+</div>
+<svg class="terrain" viewBox="0 0 1021 752" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<image id="realm" href="assets/realm.webp" width="1021" height="752"/>
+<linearGradient id="vapor" x2="0" y2="1"><stop stop-color="#050505" stop-opacity="0"/><stop offset=".48" stop-color="#888"/><stop offset="1" stop-color="#111"/></linearGradient>
+<linearGradient id="blend" x2="0" y2="1"><stop stop-color="black"/><stop offset=".2" stop-color="white"/><stop offset=".74" stop-color="white"/><stop offset="1" stop-color="black"/></linearGradient>
+<mask id="skycut"><rect width="1021" height="174" fill="url(#blend)"/></mask>
+<clipPath id="isle"><path d="M758 298L776 288 766 278 775 260 790 262 792 281 805 281 802 258 813 264 815 243 822 233 830 244 830 262 842 258 839 279 848 281 845 268 862 257 876 272 869 284 880 294 871 335 863 308 853 326 843 325 826 365 816 365 788 331 776 324 771 345Z"/></clipPath>
+<clipPath id="citadel"><path d="M0 470L45 483 55 481 51 441 99 441 101 479 117 470 119 413 123 393 128 411 142 401 143 366 148 343 154 365 167 354 167 297 170 283 175 299 182 298 193 284 198 303 197 341 220 329 220 279 228 249 236 279 236 294 246 289 250 260 253 272 252 230 259 203 262 220 273 174 286 222 291 214 295 234 294 269 300 265 304 287 314 295 314 282 321 256 329 283 328 333 335 324 345 345 362 358 363 334 369 347 380 345 385 333 388 384 415 385 415 349 421 336 425 348 435 346 439 338 442 358 442 409 474 409 474 382 485 356 497 383 497 459 544 459 544 440 561 440 561 502 494 531 480 640 0 655Z"/></clipPath>
+<clipPath id="banks"><path d="M0 538L39 530 73 529 84 555 115 612 156 597 200 625 233 635 294 622 357 590 416 635 480 623 478 552 498 504 515 521 522 500 531 526 547 511 555 535 574 521 581 540 609 502 618 504 624 489 648 497 660 475 679 490 687 480 700 489 699 460 710 445 723 459 720 492 743 499 755 491 768 502 789 493 806 507 821 501 849 510 883 502 883 441 902 426 923 441 921 481 942 457 955 488 970 460 982 481 993 445 1006 471 1021 450V665L956 680 870 628 751 632 603 690 414 743 370 708 352 587 272 604 271 695 166 705 0 750Z"/></clipPath>
+<clipPath id="ruins"><path d="M0 602L33 607 46 671 81 690 94 707 151 683 203 701 203 732 224 679 238 718 257 706 257 649 272 648 278 673 272 604 352 587 363 604 353 614 357 679 377 667 376 625 390 627 389 674 420 692 448 666 472 669 483 690 506 706 525 683 544 701 567 685 608 628 632 604 674 614 711 607 744 550 769 625 777 588 791 587 794 613 806 603 807 578 832 571 851 578 852 615 875 587 889 592 887 651 919 610 948 600 960 637 1021 582V850H0Z"/></clipPath>
+</defs>
+<g id="night"><use href="#realm" mask="url(#skycut)" transform="translate(0 -78) scale(1 2.6)"/><rect y="150" width="1021" height="510" fill="url(#vapor)"/></g>
+<g id="peaks"><polygon fill="#444" points="0,820 -6,326 0,330 6,333 12,346 18,342 24,345 30,345 36,346 42,356 48,359 54,366 60,366 66,368 72,359 78,349 84,343 90,346 96,335 102,340 108,340 114,332 120,342 126,331 132,339 138,335 144,323 150,327 156,327 162,321 168,334 174,333 180,351 186,354 192,363 198,353 204,358 210,364 216,366 222,364 228,380 234,386 240,384 246,387 252,396 258,392 264,392 270,385 276,379 282,370 288,370 294,374 300,378 306,374 312,377 318,371 324,371 330,363 336,353 342,348 348,346 354,349 360,365 366,371 372,375 378,370 384,381 390,375 396,387 402,386 408,391 414,395 420,399 426,413 432,421 438,416 444,420 450,424 456,420 462,413 468,411 474,417 480,407 486,407 492,415 498,408 504,414 510,402 516,402 522,386 528,387 534,380 540,378 546,371 552,373 558,373 564,377 570,384 576,375 582,376 588,380 594,375 600,381 606,385 612,397 618,396 624,413 630,410 636,412 642,407 648,403 654,406 660,403 666,401 672,390 678,398 684,402 690,395 696,387 702,382 708,367 714,366 720,360 726,346 732,351 738,352 744,350 750,355 756,357 762,355 768,344 774,340 780,349 786,347 792,354 798,360 804,359 810,369 816,370 822,379 828,377 834,369 840,371 846,371 852,366 858,366 864,372 870,367 876,372 882,375 888,367 894,349 900,351 906,342 912,336 918,323 924,332 930,324 936,331 942,323 948,321 954,314 960,319 966,307 972,316 978,312 984,312 990,325 996,329 1002,327 1008,342 1014,335 1020,332 1026,341 1032,340 1021,820"/><polygon fill="#292929" points="0,820 -6,394 0,392 6,394 12,390 18,386 24,377 30,374 36,373 42,365 48,366 54,370 60,374 66,372 72,370 78,360 84,361 90,351 96,356 102,355 108,372 114,382 120,384 126,391 132,389 138,397 144,389 150,395 156,398 162,410 168,406 174,412 180,417 186,430 192,424 198,430 204,417 210,420 216,406 222,413 228,413 234,412 240,410 246,412 252,410 258,407 264,392 270,395 276,390 282,383 288,381 294,396 300,395 306,402 312,412 318,410 324,409 330,416 336,416 342,415 348,426 354,435 360,434 366,449 372,454 378,454 384,450 390,454 396,446 402,442 408,448 414,439 420,437 426,448 432,451 438,439 444,437 450,434 456,430 462,414 468,419 474,412 480,423 486,419 492,431 498,428 504,434 510,427 516,428 522,428 528,430 534,429 540,436 546,438 552,451 558,462 564,465 570,463 576,466 582,460 588,455 594,449 600,442 606,453 612,453 618,451 624,448 630,445 636,441 642,433 648,422 654,404 660,411 666,403 672,401 678,401 684,400 690,397 696,404 702,402 708,392 714,402 720,402 726,404 732,405 738,409 744,417 750,421 756,432 762,433 768,431 774,424 780,422 786,424 792,418 798,418 804,431 810,421 816,419 822,417 828,404 834,402 840,389 846,391 852,376 858,384 864,376 870,383 876,382 882,382 888,367 894,375 900,359 906,360 912,356 918,366 924,366 930,379 936,390 942,392 948,393 954,385 960,397 966,387 972,396 978,386 984,391 990,403 996,402 1002,395 1008,396 1014,392 1020,381 1026,373 1032,364 1021,820"/><polygon fill="#151515" points="0,820 -6,403 0,400 6,397 12,395 18,389 24,388 30,393 36,387 42,392 48,403 54,409 60,418 66,428 72,432 78,432 84,435 90,427 96,433 102,435 108,444 114,449 120,453 126,456 132,464 138,455 144,455 150,445 156,444 162,441 168,440 174,444 180,440 186,437 192,431 198,424 204,424 210,419 216,412 222,424 228,413 234,424 240,428 246,436 252,446 258,451 264,445 270,451 276,455 282,451 288,458 294,465 300,479 306,478 312,491 318,482 324,488 330,485 336,473 342,474 348,479 354,473 360,469 366,475 372,475 378,472 384,467 390,468 396,458 402,450 408,447 414,452 420,447 426,455 432,463 438,458 444,461 450,461 456,470 462,473 468,474 474,478 480,477 486,490 492,499 498,504 504,507 510,511 516,506 522,500 528,504 534,493 540,498 546,497 552,503 558,500 564,494 570,482 576,484 582,476 588,467 594,465 600,454 606,451 612,453 618,449 624,457 630,449 636,455 642,452 648,451 654,443 660,452 666,460 672,466 678,470 684,467 690,480 696,474 702,485 708,470 714,468 720,471 726,467 732,480 738,481 744,472 750,480 756,469 762,469 768,452 774,454 780,440 786,431 792,431 798,423 804,423 810,429 816,429 822,432 828,422 834,415 840,411 846,407 852,422 858,423 864,423 870,437 876,441 882,444 888,442 894,448 900,448 906,445 912,437 918,443 924,449 930,456 936,451 942,449 948,440 954,433 960,428 966,426 972,413 978,416 984,412 990,406 996,408 1002,410 1008,395 1014,399 1020,395 1026,393 1032,381 1021,820"/></g><g id="island"><g class="bob"><use href="#realm" clip-path="url(#isle)"/></g></g>
+<g id="castle"><path d="M0 560H458V800H0Z" fill="#111"/><use href="#realm" clip-path="url(#citadel)"/></g>
+<g id="river"><defs><radialGradient id="fog"><stop stop-color="#b1b1b1" stop-opacity=".48"/><stop offset="1" stop-color="#696969" stop-opacity="0"/></radialGradient></defs><ellipse cx="607" cy="488" rx="399" ry="86" fill="url(#fog)"/><use href="#realm" clip-path="url(#banks)"/></g>
+<g id="foreground"><ellipse cx="410" cy="626" rx="440" ry="66" fill="url(#fog)" opacity=".42"/><use href="#realm" clip-path="url(#ruins)"/><rect y="751" width="1021" height="350" fill="black"/></g>
+</svg><svg class="grove" viewBox="0 0 1400 620" preserveAspectRatio="none"><defs><path id="fir" d="M0 0L0.8 1.0L1.6 5.0L0.9 3.5L1.5 4.0L2.0 8.0L1.7 6.5L2.1 7.0L3.9 11.0L2.4 9.5L2.7 10.0L5.5 14.0L3.0 12.5L3.3 13.0L6.6 17.0L3.6 15.5L3.9 16.0L6.6 20.0L4.3 18.5L4.4 19.0L8.0 23.0L4.9 21.5L4.9 22.0L7.8 26.0L5.4 24.5L5.4 25.0L9.4 29.0L6.0 27.5L6.0 28.0L8.1 32.0L6.6 30.5L6.5 31.0L12.0 35.0L7.1 33.5L7.0 34.0L12.4 38.0L7.7 36.5L7.4 37.0L11.2 41.0L8.2 39.5L7.9 40.0L12.6 44.0L8.7 42.5L8.4 43.0L16.0 47.0L9.3 45.5L8.9 46.0L14.6 50.0L9.8 48.5L9.3 49.0L19.7 53.0L10.3 51.5L9.8 52.0L20.7 56.0L10.8 54.5L10.3 55.0L20.5 59.0L11.3 57.5L10.7 58.0L14.4 62.0L11.8 60.5L11.2 61.0L14.8 65.0L12.3 63.5L11.6 64.0L17.6 68.0L12.8 66.5L12.1 67.0L19.0 71.0L13.3 69.5L12.5 70.0L23.5 74.0L13.8 72.5L13.0 73.0L25.8 77.0L14.3 75.5L13.4 76.0L23.5 80.0L14.8 78.5L13.9 79.0L25.2 83.0L15.3 81.5L14.3 82.0L25.2 86.0L15.8 84.5L14.7 85.0L19.0 89.0L16.2 87.5L15.1 88.0L26.1 92.0L16.7 90.5L15.6 91.0L22.5 95.0L17.2 93.5L2 95V120H-2V95L-17.2 93.5L-22.5 95.0L-15.6 91.0L-16.7 90.5L-26.1 92.0L-15.1 88.0L-16.2 87.5L-19.0 89.0L-14.7 85.0L-15.8 84.5L-25.2 86.0L-14.3 82.0L-15.3 81.5L-25.2 83.0L-13.9 79.0L-14.8 78.5L-23.5 80.0L-13.4 76.0L-14.3 75.5L-25.8 77.0L-13.0 73.0L-13.8 72.5L-23.5 74.0L-12.5 70.0L-13.3 69.5L-19.0 71.0L-12.1 67.0L-12.8 66.5L-17.6 68.0L-11.6 64.0L-12.3 63.5L-14.8 65.0L-11.2 61.0L-11.8 60.5L-14.4 62.0L-10.7 58.0L-11.3 57.5L-20.5 59.0L-10.3 55.0L-10.8 54.5L-20.7 56.0L-9.8 52.0L-10.3 51.5L-19.7 53.0L-9.3 49.0L-9.8 48.5L-14.6 50.0L-8.9 46.0L-9.3 45.5L-16.0 47.0L-8.4 43.0L-8.7 42.5L-12.6 44.0L-7.9 40.0L-8.2 39.5L-11.2 41.0L-7.4 37.0L-7.7 36.5L-12.4 38.0L-7.0 34.0L-7.1 33.5L-12.0 35.0L-6.5 31.0L-6.6 30.5L-8.1 32.0L-6.0 28.0L-6.0 27.5L-9.4 29.0L-5.4 25.0L-5.4 24.5L-7.8 26.0L-4.9 22.0L-4.9 21.5L-8.0 23.0L-4.4 19.0L-4.3 18.5L-6.6 20.0L-3.9 16.0L-3.6 15.5L-6.6 17.0L-3.3 13.0L-3.0 12.5L-5.5 14.0L-2.7 10.0L-2.4 9.5L-3.9 11.0L-2.1 7.0L-1.7 6.5L-2.0 8.0L-1.5 4.0L-0.9 3.5L-1.6 5.0L-0.8 1.0Z"/></defs><g id="wood0" fill="#0a0a0a"><use href="#fir" transform="translate(1187 554.9) scale(0.45 0.69)"/><use href="#fir" transform="translate(3 263.7) scale(2.46 3.79)"/><use href="#fir" transform="translate(1216 540.0) scale(0.55 0.85)"/><use href="#fir" transform="translate(296 582.3) scale(0.26 0.40)"/><use href="#fir" transform="translate(1235 491.3) scale(0.89 1.37)"/><use href="#fir" transform="translate(81 324.1) scale(2.04 3.15)"/><use href="#fir" transform="translate(1389 253.7) scale(2.53 3.90)"/><use href="#fir" transform="translate(111 378.1) scale(1.67 2.57)"/><use href="#fir" transform="translate(1241 437.3) scale(1.26 1.94)"/><use href="#fir" transform="translate(261 536.5) scale(0.58 0.89)"/><use href="#fir" transform="translate(1246 443.0) scale(1.22 1.88)"/><use href="#fir" transform="translate(144 487.3) scale(0.91 1.41)"/><use href="#fir" transform="translate(1296 418.0) scale(1.39 2.15)"/><use href="#fir" transform="translate(109 462.5) scale(1.09 1.68)"/><use href="#fir" transform="translate(1076 599.9) scale(0.14 0.21)"/><use href="#fir" transform="translate(229 558.5) scale(0.42 0.65)"/><use href="#fir" transform="translate(1068 603.6) scale(0.11 0.17)"/><use href="#fir" transform="translate(332 597.0) scale(0.16 0.24)"/><use href="#fir" transform="translate(1174 507.5) scale(0.78 1.20)"/><use href="#fir" transform="translate(174 498.2) scale(0.84 1.30)"/><use href="#fir" transform="translate(1350 239.8) scale(2.62 4.04)"/><use href="#fir" transform="translate(32 320.3) scale(2.07 3.19)"/><use href="#fir" transform="translate(1079 583.8) scale(0.25 0.39)"/><use href="#fir" transform="translate(125 380.4) scale(1.65 2.55)"/><use href="#fir" transform="translate(1253 458.9) scale(1.11 1.71)"/><use href="#fir" transform="translate(295 583.9) scale(0.25 0.38)"/><use href="#fir" transform="translate(1250 512.0) scale(0.74 1.15)"/><use href="#fir" transform="translate(57 321.6) scale(2.06 3.17)"/><use href="#fir" transform="translate(1181 508.1) scale(0.77 1.19)"/><use href="#fir" transform="translate(276 532.5) scale(0.60 0.93)"/><use href="#fir" transform="translate(1396 350.3) scale(1.86 2.87)"/><use href="#fir" transform="translate(34 326.3) scale(2.03 3.12)"/><use href="#fir" transform="translate(1373 407.3) scale(1.47 2.26)"/><use href="#fir" transform="translate(87 417.8) scale(1.39 2.15)"/><use href="#fir" transform="translate(1239 528.2) scale(0.63 0.98)"/><use href="#fir" transform="translate(46 241.6) scale(2.61 4.03)"/><use href="#fir" transform="translate(1377 405.9) scale(1.48 2.28)"/><use href="#fir" transform="translate(120 394.0) scale(1.56 2.40)"/><use href="#fir" transform="translate(1112 554.2) scale(0.45 0.70)"/><use href="#fir" transform="translate(177 448.8) scale(1.18 1.82)"/><use href="#fir" transform="translate(1257 385.8) scale(1.62 2.49)"/><use href="#fir" transform="translate(20 234.0) scale(2.66 4.11)"/><use href="#fir" transform="translate(1122 548.2) scale(0.50 0.76)"/><use href="#fir" transform="translate(100 368.2) scale(1.74 2.68)"/></g><g id="wood1" fill="#010101"><use href="#fir" transform="translate(1247 483.0) scale(0.94 1.46)"/><use href="#fir" transform="translate(136 477.1) scale(0.99 1.52)"/><use href="#fir" transform="translate(1386 442.7) scale(1.22 1.89)"/><use href="#fir" transform="translate(227 564.7) scale(0.38 0.59)"/><use href="#fir" transform="translate(1084 594.4) scale(0.18 0.27)"/><use href="#fir" transform="translate(104 410.6) scale(1.44 2.23)"/><use href="#fir" transform="translate(1215 479.9) scale(0.97 1.49)"/><use href="#fir" transform="translate(190 524.2) scale(0.66 1.02)"/><use href="#fir" transform="translate(1365 329.5) scale(2.00 3.09)"/><use href="#fir" transform="translate(308 583.4) scale(0.25 0.39)"/><use href="#fir" transform="translate(1315 425.3) scale(1.34 2.07)"/><use href="#fir" transform="translate(294 572.8) scale(0.33 0.50)"/><use href="#fir" transform="translate(1255 475.6) scale(1.00 1.54)"/><use href="#fir" transform="translate(18 397.7) scale(1.53 2.37)"/><use href="#fir" transform="translate(1378 351.6) scale(1.85 2.86)"/><use href="#fir" transform="translate(160 456.0) scale(1.13 1.74)"/><use href="#fir" transform="translate(1096 582.8) scale(0.26 0.40)"/><use href="#fir" transform="translate(250 544.8) scale(0.52 0.80)"/><use href="#fir" transform="translate(1311 507.3) scale(0.78 1.20)"/><use href="#fir" transform="translate(189 506.5) scale(0.78 1.21)"/><use href="#fir" transform="translate(1299 510.3) scale(0.76 1.17)"/><use href="#fir" transform="translate(119 414.5) scale(1.42 2.19)"/><use href="#fir" transform="translate(1361 476.1) scale(0.99 1.53)"/><use href="#fir" transform="translate(318 583.4) scale(0.25 0.39)"/><use href="#fir" transform="translate(1260 492.3) scale(0.88 1.36)"/><use href="#fir" transform="translate(50 510.0) scale(0.76 1.17)"/><use href="#fir" transform="translate(1343 452.5) scale(1.16 1.78)"/><use href="#fir" transform="translate(1 283.1) scale(2.32 3.58)"/><use href="#fir" transform="translate(1320 472.8) scale(1.01 1.57)"/><use href="#fir" transform="translate(332 597.5) scale(0.16 0.24)"/><use href="#fir" transform="translate(1124 590.8) scale(0.20 0.31)"/><use href="#fir" transform="translate(279 591.9) scale(0.19 0.30)"/><use href="#fir" transform="translate(1249 528.1) scale(0.63 0.98)"/><use href="#fir" transform="translate(127 469.5) scale(1.04 1.60)"/><use href="#fir" transform="translate(1110 595.6) scale(0.17 0.26)"/><use href="#fir" transform="translate(254 544.0) scale(0.52 0.81)"/><use href="#fir" transform="translate(1316 396.1) scale(1.54 2.38)"/><use href="#fir" transform="translate(297 598.5) scale(0.15 0.23)"/><use href="#fir" transform="translate(1126 558.0) scale(0.43 0.66)"/><use href="#fir" transform="translate(104 395.2) scale(1.55 2.39)"/><use href="#fir" transform="translate(1322 484.8) scale(0.93 1.44)"/><use href="#fir" transform="translate(232 551.6) scale(0.47 0.73)"/><use href="#fir" transform="translate(1275 441.4) scale(1.23 1.90)"/><use href="#fir" transform="translate(57 377.4) scale(1.67 2.58)"/></g></svg><canvas></canvas></div>
+<main tabindex="-1">
+<section id="home" aria-label="서버 소개">
+
+<button class="pass" type="button">건너뛰기 <span>⟫</span></button>
+<div class="intro">
+<h1><span>더 넓은 세상으로,</span><span>더 나은 세계로</span></h1>
+<p>H4N RPG SERVER</p>
+</div>
+<a href="#access" class="scroll">아래로 스크롤하기<svg width="32" height="54" viewBox="0 0 32 54" fill="none" stroke="currentColor"><path d="M16 1v44M5 32l11 12 11-12M11 42l5 6 5-6"/><path d="M16 0l3 5-3 5-3-5Z" fill="currentColor"/></svg></a>
+</section>
+<section id="access" aria-labelledby="launch">
+<div class="label">SERVER ACCESS</div><h2 id="launch">서버 접속</h2>
+<div class="clocks">
+<div class="clock" id="early">
+<h3>Early Access</h3><p>2026. 12. 24. 00:00 KST</p>
+<div class="dial"></div><strong>얼리 액세스 참여자 4명</strong>
+</div>
+<div class="clock" id="public">
+<h3>Official Launch</h3><p>2026. 12. 27. 00:00 KST</p>
+<div class="dial"></div><strong>정식 공개</strong>
+</div>
+</div>
+<div class="address"><div id="invitation" hidden>지금 함께하세요</div>
+<label for="host">서버 주소</label><div class="addressLine"><input id="host" readonly placeholder="얼리 액세스 시작 후 공개됩니다"><button id="join" class="get" disabled>접속하기</button></div>
+<p id="notice" role="status"></p></div>
+<a class="toPacks" href="#packs">클라이언트 팩 받기　↓</a>
+</section>
+<dialog id="codeBox" aria-labelledby="codeTitle">
+<form id="codeForm">
+<div class="label">EARLY ACCESS</div>
+<h2 id="codeTitle">얼리 액세스 코드를 입력해 주세요</h2>
+<input id="code" placeholder="초대 코드" type="password" aria-label="얼리 액세스 코드" autocomplete="off" required maxlength="64" spellcheck="false">
+<p id="reason" role="alert"></p><button class="get" id="checkCode">확인</button>
+<button type="button" id="cancelCode">취소</button>
+</form></dialog>
+
+<section id="packs" class="panel">
+<div class="pack-head"><div class="label">CLIENT DOWNLOAD</div>
+<h2>클라이언트 팩 받기</h2>
+<p class="detail">Prominence II: Hasturian Era &nbsp; · &nbsp; v4.1.12 &nbsp; · &nbsp; 한국어</p>
+</div><div class="pair">
+<article>
+<svg class="sigil" viewBox="0 0 100 100"><circle cx="50" cy="50" r="43"/><path d="M50 1l49 49-49 49L1 50Z" opacity=".4"/><path d="M26 71Q27 21 79 17L68 40l-15 6 12-1-9 13-12 3 8 1Q41 72 26 71ZM21 81L66 31" stroke-width="2"/><path d="M31 67l8-24-1 15 14-23-4 15 23-27-40 47Z" fill="currentColor"/></svg>
+<h3>LITE</h3><p>내장 그래픽 · 저사양 PC</p>
+<a class="get" data-pack="LITE" href="#download-info">LITE 팩 받기 <svg viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
+<h4>최소 사양</h4>
+<dl><dt>CPU</dt><dd>Intel Core i5 11세대<br>또는 Ryzen 5 4500U</dd><dt>RAM</dt><dd>16GB</dd><dt>JVM</dt><dd>6GB</dd><dt>SSD</dt><dd>여유 공간 20GB 이상</dd><dt>GPU</dt><dd>GTX 750 Ti · GeForce MX350<br>또는 Intel Iris Xe</dd></dl>
+</article>
+<article>
+<svg class="sigil" viewBox="0 0 100 100"><circle cx="50" cy="50" r="43"/><path d="M50 1l49 49-49 49L1 50Z" opacity=".4"/><path d="M50 17Q36 29 23 27Q23 64 50 82Q77 64 77 27Q64 29 50 17ZM50 24Q38 34 30 33Q31 62 50 74Q69 62 70 33Q62 34 50 24Z" stroke-width="1.6"/><path d="M50 29l4 15 10 4-10 4-4 17-4-17-10-4 10-4Z" fill="currentColor"/></svg>
+<h3>STANDARD</h3><p>외장 그래픽 · 일반 게이밍 PC</p>
+<a class="get" data-pack="STANDARD" href="#download-info">STANDARD 팩 받기 <svg viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
+<h4>권장 사양</h4>
+<dl><dt>CPU</dt><dd>Intel Core i5 12세대<br>또는 Ryzen 5 5600</dd><dt>RAM</dt><dd>32GB</dd><dt>JVM</dt><dd>8GB</dd><dt>SSD</dt><dd>여유 공간 30GB 이상</dd><dt>GPU</dt><dd>GTX 1660 Super<br>또는 RTX 2060</dd></dl>
+</article>
+</div>
+<p class="detail" id="download-info">JVM은 마인크래프트에 할당할 메모리입니다. 내장 그래픽 사용자는 듀얼채널 RAM을 권장합니다.</p>
+</section>
+<section id="field" aria-labelledby="fieldtitle">
+<div class="label">FIELD GUIDE</div>
+<h2 id="fieldtitle">모험가의 수첩</h2>
+<p class="fieldLead">Prominence II 토막 상식과 모드별 사용법</p>
+<div class="tools">
+<div class="tabs" role="group" aria-label="도움말 분류"></div>
+<label class="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg><input type="search" placeholder="모드, 아이템, 단축키 검색" aria-label="도움말 검색" id="lookup"></label>
+</div>
+<div id="tips"></div>
+<div class="bookNav"><button id="older" aria-label="이전 카드">←</button><span id="pageInfo" aria-live="polite"></span><button id="newer" aria-label="다음 카드">→</button></div>
+<p class="sourceNote">4.1.12 한글 퀘스트북과 H4N Lite r3 기준입니다. 키를 변경했다면 게임 내 설정을 확인하세요.</p>
+<section id="atlas">
+<div class="label">ADVENTURE ATLAS</div><h2>보스와 제작대</h2>
+<div class="modes"><button>보스 도감 · 22</button><button>조합법 · 23</button></div>
+<div class="filters"><select aria-label="분류"></select><input type="search" aria-label="도감 검색"></div>
+<p class="status" role="status"></p>
+<dialog id="resource" aria-labelledby="resourceName"><form method="dialog"><button autofocus aria-label="닫기">×</button></form><small>획득 방법</small><h3 id="resourceName"></h3><p></p><small id="origin"></small></dialog>
+<div class="results"></div>
+<div class="bookNav"><button aria-label="이전 목록">←</button><span></span><button aria-label="다음 목록">→</button></div>
+<details class="references"><summary>도감 기준과 출처</summary>
+<p>서버팩 4.1.12의 보스 레벨 설정, 구조물 생성 태그, 한글 퀘스트와 외부 공략을 대조했어요. 실제 월드에서 각 구조물을 찾아 확인한 것은 아니에요. 조합법은 서버팩과 모드 원본 예시로 버전과 설정에 따라 달라질 수 있어요.</p>
+<a href="https://www.minecraft-guides.com/modpacks/prominence-ii-hasturian-era/">캠페인</a> · <a href="https://www.curseforge.com/minecraft/mc-mods/bosses-of-mass-destruction">BOMD</a> · <a href="https://botaniamod.net/lexicon.html">Botania</a> · <a href="https://github.com/AppliedEnergistics/Applied-Energistics-2/blob/main/src/client/java/appeng/datagen/providers/recipes/CraftingRecipes.java">AE2</a> · <a href="https://github.com/MattCzyr/NaturesCompass/blob/main/src/main/resources/data/naturescompass/recipe/natures_compass.json">Nature’s Compass</a>
+ · <a href="https://modrinth.com/modpack/prominence-2-fabric/version/3.0.1">나침반 변경 이력</a> · <a href="https://github.com/mariumbacchus/Soulslike-Weaponry/wiki/Items,-Blocks-&amp;-Ores">월장석</a> · <a href="https://www.minecraft-guides.com/mod/bosses-of-mass-destruction/wiki/brimstone-nectar/">BOMD 재소환</a> · <a href="https://www.minecraft-guides.com/modpacks/prominence-ii-hasturian-era/wiki/progression-guide/">트로피</a> · <a href="https://www.minecraft-guides.com/modpacks/prominence-ii-hasturian-era/wiki/the-faceless-one/">의식 재료</a> · <a href="https://guide.appliedenergistics.org/1.20.1/">AE2 가이드</a>
+ · <a href="https://www.curseforge.com/minecraft/mc-mods/minecells/files/4301352/additional-files">Mine Cells</a></details></section>
+<div class="help">
+<h3>자주 묻는 질문</h3>
+<details><summary>처음 접속하면 무엇부터 하면 되나요?</summary><p>먼저 <kbd>E</kbd>로 인벤토리를 열고 왼쪽 위 책 아이콘을 누르세요. 시작 퀘스트를 읽고, 거점을 정한 뒤 월드에서 <kbd>U</kbd>로 위치를 저장해 두세요. 전투를 마친 뒤에는 <kbd>N</kbd>으로 재능 포인트를 확인해 보세요.</p></details>
+<details><summary>단축키가 안 먹거나 다른 창이 열려요.</summary><p>설정 → 조작 → 키 설정에서 모드 이름이나 기능을 검색하세요. 두 기능이 같은 화면에서 충돌하면 하나만 빈 키로 바꿔 보세요. Lite r3에서는 퀘스트북 전용 키가 지정돼 있지 않아 인벤토리의 책 아이콘으로 열면 됩니다.</p></details>
+<details><summary>U를 눌렀는데 웨이포인트 대신 조합법이 떠요.</summary><p>인벤토리에서 아이템을 가리킬 때는 EMI가 <kbd>U</kbd>를 사용처 조회로 인식해요. 인벤토리를 닫고 월드에서 <kbd>U</kbd>를 누르세요. 저장한 지점 목록은 <kbd>I</kbd>로 확인할 수 있어요.</p></details>
+<details><summary>서버 접속 중 모드가 맞지 않는다고 떠요.</summary><p>오류에 표시된 모드 이름과 버전을 먼저 확인하세요. <a href="#packs">클라이언트 팩</a>에서 받은 H4N 프로필을 실행했는지 확인하고, 개인적으로 추가한 모드가 있다면 별도의 새 프로필에서 배포본 그대로 접속해 보세요. 계속 실패하면 오류 화면과 사용한 팩 이름을 운영자에게 보내 주세요.</p></details>
+<details><summary>노트북에서 게임이 끊기거나 메모리 오류가 나요.</summary><p>LITE 프로필에서 셰이더를 끄고 JVM 메모리 6GB로 시작하세요. 로컬 서버가 함께 실행 중이면 종료하고, 작업 관리자에서 메모리를 많이 쓰는 앱을 확인하세요. 게임이 종료될 경우 오류 문구를 기록해 두세요.</p></details>
+</div>
+</section>
+</main>
+<footer><a href="#home" aria-label="TOP">↑</a> H4N &nbsp; ✦ &nbsp; PROMINENCE II RPG<div class="credit"><span>The Hero’s Ascent</span><small>H4N's RPG 서버 로고음</small></div></footer>
+<audio id="ascent" loop preload="none" src="assets/ascent.mp3"></audio>
+<div id="audio-status" role="status"></div>
+<dialog aria-labelledby="ready"><div class="label">H4N RPG SERVER</div><h2 id="ready">팩 배포 준비 중</h2><p></p><form method="dialog"><button class="get">확인</button></form></dialog>
+</div></body></html>
