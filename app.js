@@ -846,3 +846,80 @@ tabs.forEach((b,i)=>b.onclick=()=>pick(i));sel.onchange=search.oninput=()=>{page
 for(const [b,n] of [[prev,-1],[next,1]])b.onclick=()=>{page+=n;render();root.scrollIntoView({block:'start'})};
 matchMedia('(max-width:739px)').addEventListener('change',render);pick(0)
 })();
+
+;(()=>{
+ const endpoint='https://formspree.io/f/mrpkypkl';
+ const key='h4n:whitelist:mrpkypkl:sent';
+ const css=document.createElement('style');
+ css.textContent=`
+ #enroll{width:min(448px,94vw);max-width:94vw;max-height:92vh;max-height:92dvh;overflow-y:auto;padding:clamp(20px,5vw,36px);border:1px solid #a88550;background:radial-gradient(ellipse at top,#21190d,transparent 42%),#080808;text-align:left;overscroll-behavior:contain;color:white}
+ #enroll::backdrop{background:#000f}
+ #enroll .eyebrow{text-align:center;letter-spacing:.22em;color:var(--gold);font:12px Georgia;letter-spacing:.22em}
+ #enroll h2{text-align:center;margin:12px 0 18px;font-size:clamp(23px,6vw,29px)}
+ #enroll label{display:block;font-size:14px;margin-top:15px}
+ #enroll input:not([type=checkbox]){display:block;margin:7px 0 0;width:100%;padding:13px 12px;border:1px solid #ffffff40;background:#050505;color:white;font:16px system-ui;border-radius:0}
+ #enroll input:focus{outline:1px solid var(--gold)}
+ #enroll p,#enroll small{display:block;font:14px/1.65 system-ui;color:#ddd;margin:8px 0}
+ #enroll .agree{display:flex;align-items:flex-start;gap:9px;line-height:1.6}
+ #enroll input[type=checkbox]{accent-color:var(--gold);flex:none;width:18px;height:18px;margin:2px 0}
+ #enroll .get{margin:18px auto 0;background:#ecd09b;color:#130e06;border:0;min-height:48px;padding:12px}
+ #enroll button:disabled{opacity:.6;cursor:wait}
+ #enroll [hidden]{display:none!important}
+ #enroll .later,#enrollAgain{display:block;padding:12px;margin:6px auto 0;font:14px system-ui;color:#dfc495;text-decoration:underline;text-underline-offset:4px}
+ #enroll .feedback{color:#ffdb99}
+ #enroll .feedback:empty{margin:0}
+ body:has(#enroll[open]){overflow:hidden}
+ `;
+ document.head.append(css);
+ const modal=document.createElement('dialog');modal.id='enroll';modal.setAttribute('aria-labelledby','enrollTitle');
+ modal.innerHTML=`<div class="eyebrow">✦　 H4N RPG SERVER　 ✦</div>
+ <h2 id="enrollTitle" tabindex="-1">서버 참여자 등록</h2>
+ <form autocomplete="off">
+ <p>화이트리스트 등록을 위해 참여자 본명과 게임에서 사용하는 닉네임을 알려 주세요.</p>
+ <label>본명<input name="real_name" placeholder="본명 입력" required maxlength="50" autocomplete="off"></label>
+ <label>Minecraft Java Edition 닉네임<input name="minecraft_username" placeholder="영문, 숫자, 밑줄 3~16자" required minlength="3" maxlength="16" spellcheck="false" autocapitalize="none" autocomplete="off"></label>
+ <small>입력한 두 항목은 Formspree를 통해 H4N 서버 운영자에게 전달돼요. 수집에 동의하지 않으면 전송 없이 사이트를 둘러볼 수 있어요.</small>
+ <label class="agree"><input type="checkbox" name="consent" required>개인정보 수집·이용 및 Formspree를 통한 전송에 동의합니다.</label>
+ <p class="feedback" role="alert"></p>
+ <button type="submit" class="get">등록 신청하기</button>
+ <button type="button" class="later">이미 등록했거나 나중에 할게요</button>
+ </form>
+ <div class="success" hidden><p>신청서를 보냈어요. 운영자가 확인한 뒤 화이트리스트에 등록해요.</p><button class="get" type="button">계속하기</button></div>`;
+ document.body.append(modal);
+ const again=document.createElement('button');again.id='enrollAgain';again.type='button';again.textContent='참여자 등록 · 다시 신청';
+ document.querySelector('#access .address').after(again);
+ const form=modal.querySelector('form'),name=form.elements.real_name,nick=form.elements.minecraft_username,send=form.querySelector('[type=submit]'),skip=form.querySelector('.later'),title=modal.querySelector('h2'),ok=modal.querySelector('.success'),msg=form.querySelector('.feedback');
+ function openForm(){
+  form.reset();form.hidden=false;ok.hidden=true;title.textContent='서버 참여자 등록';msg.textContent='';
+  modal.showModal();title.focus({preventScroll:true});
+ }
+ function dismiss(){if(!send.disabled)modal.close()}
+ again.onclick=openForm;skip.onclick=ok.querySelector('button').onclick=dismiss;
+ modal.oncancel=e=>{if(send.disabled)e.preventDefault()};
+ modal.onkeydown=e=>e.stopPropagation();
+ modal.onclose=()=>{form.reset();if(document.documentElement.classList.contains('locked'))document.querySelector('#enter').focus({preventScroll:true})};
+ form.onsubmit=async e=>{
+  e.preventDefault();if(send.disabled)return;
+  const real=name.value.trim(),user=nick.value.trim();
+  if(!real){msg.textContent='본명을 입력해 주세요.';name.focus();return}
+  if(!/^[A-Za-z0-9_]{3,16}$/.test(user)){msg.textContent='닉네임은 영문, 숫자, 밑줄을 사용해 3~16자로 입력해 주세요.';nick.focus();return}
+  if(!form.reportValidity())return;
+  const data=new FormData();data.set('real_name',real);data.set('minecraft_username',user);data.set('consent','yes');
+  const abort=new AbortController(),timeout=setTimeout(()=>abort.abort(),18000);
+  for(const field of form.elements)field.disabled=true;
+  msg.textContent='';send.textContent='신청서 보내는 중…';
+  try{
+   const r=await fetch(endpoint,{method:'POST',body:data,headers:{Accept:'application/json'},credentials:'omit',signal:abort.signal});
+   const result=await r.json();
+   if(!r.ok||result.error||result.errors?.length||result.ok===false)throw Error('submit');
+   try{localStorage.setItem(key,'1')}catch{}
+   form.reset();form.hidden=true;ok.hidden=false;title.textContent='신청서 전송 완료';ok.querySelector('button').focus();
+  }catch{
+   msg.textContent='전송 완료를 확인하지 못했어요. 연결을 확인하고 다시 시도하거나 운영자에게 문의해 주세요.';
+  }finally{
+   clearTimeout(timeout);for(const field of form.elements)field.disabled=false;send.textContent='등록 신청하기';
+  }
+ };
+ let saved=false;try{saved=localStorage.getItem(key)==='1'}catch{}
+ if(!saved)openForm();
+})();
