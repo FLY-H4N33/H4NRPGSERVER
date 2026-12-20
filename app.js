@@ -87,6 +87,7 @@ function soundState(){
 song.addEventListener('play',soundState);
 song.addEventListener('pause',soundState);
 sound.onclick=async()=>{
+ resumeAudio=false;
  if(!song.paused){song.pause();return}
  try{await song.play()}catch(e){
   if(e.name==='AbortError')return;
@@ -94,7 +95,39 @@ sound.onclick=async()=>{
   setTimeout(()=>statusBox.textContent='',3600);
  }
 };
-document.addEventListener('visibilitychange',()=>{if(document.hidden)song.pause()});
+// Music is controlled by the listener, independently of canvas visibility.
+let resumeAudio=false;
+// Canvas callbacks retain their own timeline across tab changes.
+const pendingFrames=new Set();
+function unschedule(task){
+ if(task.background)clearTimeout(task.id);
+ else cancelAnimationFrame(task.id);
+}
+function scheduleScene(task){
+ task.background=document.hidden;
+ const step=()=>{
+  if(!pendingFrames.delete(task))return;
+  task.fn(performance.now());
+ };
+ task.id=task.background?setTimeout(step,80):requestAnimationFrame(step);
+}
+function sceneFrame(fn){
+ const task={fn};pendingFrames.add(task);scheduleScene(task);return task;
+}
+function dropFrame(task){
+ if(pendingFrames.delete(task))unschedule(task);
+}
+function updateSceneMode(){
+ if(document.hidden)resumeAudio=resumeAudio||!song.paused;
+ else{
+  if(resumeAudio&&song.paused&&!song.error)song.play().catch(soundState);
+  resumeAudio=false;
+ }
+ for(const task of pendingFrames){unschedule(task);scheduleScene(task)}
+}
+document.addEventListener('visibilitychange',updateSceneMode);
+document.addEventListener('resume',updateSceneMode);
+window.addEventListener('pageshow',updateSceneMode);
 for(const btn of document.querySelectorAll('.get')){
  btn.addEventListener('pointermove',e=>{
   const rect=btn.getBoundingClientRect();
@@ -375,6 +408,7 @@ function meteor(t,period,delay,seed){
  c.globalAlpha=a*.13;line(x,y,x+l,y-l*.59,tail,4);
  glow(x,y,10,a);
 }
+let introEpoch=0;
 let synced=false,sceneTime=0,lastStamp=0,lastSound=0,changedAt=0,tracks=[];
 function scoreTime(now){
  const audio=song.currentTime;
@@ -382,16 +416,19 @@ function scoreTime(now){
  const elapsed=Math.max(0,(now-lastStamp)/1000);lastStamp=now;
  if(synced&&(now-changedAt>1500||song.error||song.paused&&sceneTime>.05))synced=false;
  if(!synced&&!song.paused&&audio>0&&Math.abs(audio-sceneTime)<.22)synced=true;
- sceneTime=synced?audio:sceneTime+elapsed;
+ const wall=(Date.now()-introEpoch)/1000;
+ if(wall>sceneTime+elapsed+1.6&&wall>audio+1.6){
+  synced=false;sceneTime=wall;
+ }else sceneTime=Math.max(sceneTime,synced?audio:sceneTime+elapsed);
  for(const effect of tracks)if(Math.abs(effect.currentTime-sceneTime*1000)>55)effect.currentTime=sceneTime*1000;
  if(sceneTime>=18.65){start=now-sceneTime*1000;unlock()}
  return sceneTime
 }
 function animate(now){
  if(quiet()||start===null)return;
- frame=requestAnimationFrame(animate);
+ frame=sceneFrame(animate);
  const t=root.classList.contains('playing')?scoreTime(now):(now-start)/1000, intro=t<18.65&&!document.body.classList.contains('skip-intro');
- if(now-previous<(intro?15:32))return;
+ if(now-previous<(intro?15:(innerWidth<740?40:32)))return;
  previous=now;c.clearRect(0,0,w,h);
  const fade=intro?sat((t-.44)*.9):1;
  for(const [a,b,z,k] of stars){
@@ -407,10 +444,10 @@ function animate(now){
  c.globalAlpha=1;
 }
 resizeSky();addEventListener('resize',resizeSky);
-reduce.addEventListener('change',()=>{cancelAnimationFrame(frame);resizeSky();animate(performance.now())});
+reduce.addEventListener('change',()=>{dropFrame(frame);resizeSky();animate(performance.now())});
 if('scrollRestoration' in history) history.scrollRestoration='manual';
 function runIntro(replay){
- cancelAnimationFrame(frame);
+ dropFrame(frame);
  clearTimeout(timer);
  root.classList.add('full');
  root.classList.add('reset','playing');
@@ -424,7 +461,7 @@ function runIntro(replay){
  root.classList.remove('reset');
  song.currentTime=0;
  if(!replay&&song.paused)sound.onclick();
- start=lastStamp=changedAt=performance.now();
+ introEpoch=Date.now();start=lastStamp=changedAt=performance.now();
  sceneTime=lastSound=0;synced=!song.paused;previous=-100;
  tracks=document.getAnimations?document.getAnimations().filter(e=>['compose','arrival','structure','frameIn','leave','cue'].includes(e.animationName)):[];
  animate(start);
@@ -435,6 +472,8 @@ for(const el of [$('#replay'),$('.brand')])el.onclick=e=>{e.preventDefault();run
 
 (()=>{
 const early=Date.parse('2026-12-24T00:00:00+09:00'),launch=Date.parse('2026-12-27T00:00:00+09:00');
+const countBadge=$('#early strong');
+if(countBadge)countBadge.textContent=countBadge.textContent.replace(/\d+(?=\uBA85)/,'5');
 const deadlines=[early,launch],clocks=[$('#early'),$('#public')];
 const animated=!matchMedia('(prefers-reduced-motion: reduce)').matches;
 const rosette=Array.from({length:120},(_,i)=>'<path transform="rotate('+i*3+' 150 150)" d="M150 14v'+(i%10===0?14:i%2?3:7)+'"/>').join('');
@@ -493,12 +532,15 @@ function autoPlay(){
  if(Math.min(innerHeight,rect.bottom)-Math.max(top,rect.top)<Math.min(26,rect.height*.15))return;
  celebrate(stage);
 }
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)requestAnimationFrame(autoPlay)});
+document.addEventListener('resume',()=>requestAnimationFrame(autoPlay));
+window.addEventListener('pageshow',()=>requestAnimationFrame(autoPlay));
 const addressObserver=new IntersectionObserver(autoPlay,{threshold:[0,.15,.3,.6,1]});
 addressObserver.observe(addressPanel);
 window.addEventListener('scroll',autoPlay,{passive:true});
 document.addEventListener('close',()=>requestAnimationFrame(autoPlay),true);
 
-function celebrate(which){
+function celebrate(which,elapsedMs=0){
  shown.add(which);
  celebrating=true;
  join.disabled=true;host.value='';host.placeholder='공개 중…';note.textContent='';
@@ -507,14 +549,20 @@ function celebrate(which){
  screen.innerHTML='<canvas aria-hidden="true"></canvas><div class="oath"><span>'+(which===1?'EARLY ACCESS':'OFFICIAL LAUNCH')+'</span><strong>지금 함께하세요</strong></div><button type="button">건너뛰기　»</button>';
  document.body.append(screen);screen.showModal();
  const cv=screen.querySelector('canvas'),ctx=cv.getContext('2d'),title=screen.querySelector('.oath');
- const startAt=performance.now(),tau=2*Math.PI,clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>clamp(x)**2*(3-2*clamp(x));
+ const startAt=performance.now()-elapsedMs,tau=2*Math.PI,clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>clamp(x)**2*(3-2*clamp(x));
  let frame,last=-100,w,h,R,d;
  const sparks=Array.from({length:innerWidth<700?460:980},()=>[Math.random()*tau,Math.random(),Math.random(),Math.random()]);
  const limit=animated?12600:2800;
- const stop=setTimeout(end,limit);
+ const stop=setTimeout(end,Math.max(0,limit-elapsedMs));
+ const finishAt=Date.now()+limit-elapsedMs;
+ function checkFinish(){if(!document.hidden&&Date.now()>=finishAt)end()}
+ document.addEventListener('visibilitychange',checkFinish);
+ document.addEventListener('resume',checkFinish);
  function end(){
   if(!celebrating)return;
-  clearTimeout(stop);cancelAnimationFrame(frame);screen.close();screen.remove();
+  document.removeEventListener('visibilitychange',checkFinish);
+  document.removeEventListener('resume',checkFinish);
+  clearTimeout(stop);dropFrame(frame);screen.close();screen.remove();
   celebrating=false;stage=-1;render();
   const label=$('#invitation');label.hidden=false;
   label.parentElement.scrollIntoView({behavior:'instant',block:'center'});
@@ -552,9 +600,9 @@ function celebrate(which){
   ctx.restore()
  }
  function draw(now){
-  const t=(now-startAt)/1000;
+  const t=Math.max(now-startAt,limit+Date.now()-finishAt)/1000;
   if(t>=limit/1000){end();return}
-  frame=requestAnimationFrame(draw);
+  frame=sceneFrame(draw);
   if(now-last<15)return;last=now;
   if(cv.clientWidth!==w||cv.clientHeight!==h){
    w=cv.clientWidth;h=cv.clientHeight;R=Math.min(w,h)*.42;
@@ -604,20 +652,25 @@ function celebrate(which){
    shine(0,R*.32,R*1.5,.23*reveal,.032);
   }
  }
- frame=requestAnimationFrame(draw);
+ frame=sceneFrame(draw);
 }
 function render(){
  if(celebrating)return;
  const now=Date.now();
  clocks.forEach((el,i)=>countdown(el,Math.max(0,Math.ceil((deadlines[i]-now)/1000)),i?'정식 공개':'얼리 액세스'));
  const next=now<early?0:now<launch?1:2;
- if(stage===next){autoPlay();return}
- const onTime=stage>=0&&next>stage&&next>0&&now-deadlines[next-1]<2500&&!document.hidden&&!document.documentElement.classList.contains('locked');
+ if(stage===next)return;
+ const onTime=stage>=0&&next>stage&&next>0&&!document.documentElement.classList.contains('locked');
  $('#invitation').hidden=true;
  if(onTime&&!shown.has(next)){
   if(box.open)box.close();
   if(document.documentElement.classList.contains('playing'))bypass();
-  authenticated=false;stage=0;celebrate(next);return;
+  authenticated=false;
+  const age=now-deadlines[next-1];
+  if(age<(animated?12600:2800)){
+   stage=0;celebrate(next,age);return;
+  }
+  shown.add(next);$('#invitation').hidden=false;
  }
  stage=next;
  if(box.open)box.close();
@@ -651,13 +704,7 @@ join.onclick=()=>{
  reveal();copyHost();
 };
 $('#cancelCode').onclick=()=>box.close();
-const allowed=[
-  "D5eG9FcbcyboNPIGQ5hDTH7SgRU2V0pqdFh63nAqwco=",
-  "JC0Ebz905vMalMV8SZBQLN3x7xu3TH1OjvPycsn7SK4=",
-  "hdVxpukAaC1lL/A2H1sJB4tGiXquH6QFlj5hwKl9D+0=",
-  "PANiS//pLRdv5T6xID8ST6tO+0R74wFzpbIk+58Rh0c=",
-  "PjMjEV3Xi5+oHH7JYFvROlK4DArYamz5WVxPcCnk6Tw="
-];
+const allowed=["D5eG9FcbcyboNPIGQ5hDTH7SgRU2V0pqdFh63nAqwco=", "JC0Ebz905vMalMV8SZBQLN3x7xu3TH1OjvPycsn7SK4=", "hdVxpukAaC1lL/A2H1sJB4tGiXquH6QFlj5hwKl9D+0=", "PANiS//pLRdv5T6xID8ST6tO+0R74wFzpbIk+58Rh0c=", "PjMjEV3Xi5+oHH7JYFvROlK4DArYamz5WVxPcCnk6Tw="];
 const encode=s=>new TextEncoder().encode(s);
 async function verify(s){
  const key=await crypto.subtle.importKey('raw',encode(s),'PBKDF2',false,['deriveBits']);
@@ -678,8 +725,17 @@ $('#codeForm').onsubmit=async e=>{
  finally{button.disabled=false}
 };
 box.onclose=()=>{code.value=''};
-function tick(){render();setTimeout(tick,1010-Date.now()%1000)}
-tick();document.addEventListener('visibilitychange',render);window.addEventListener('pageshow',render);
+let clockTimer;
+function tick(){
+ clearTimeout(clockTimer);
+ const now=Date.now();
+ render();
+ if(now<launch)clockTimer=setTimeout(tick,1010-Date.now()%1000);
+}
+for(const event of ['visibilitychange','resume'])document.addEventListener(event,tick);
+window.addEventListener('pageshow',tick);
+window.addEventListener('focus',tick);
+tick();
 })();
 ;(()=>{
 const data=[
