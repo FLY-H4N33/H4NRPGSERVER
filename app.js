@@ -651,7 +651,13 @@ join.onclick=()=>{
  reveal();copyHost();
 };
 $('#cancelCode').onclick=()=>box.close();
-const allowed=["D5eG9FcbcyboNPIGQ5hDTH7SgRU2V0pqdFh63nAqwco=", "JC0Ebz905vMalMV8SZBQLN3x7xu3TH1OjvPycsn7SK4=", "hdVxpukAaC1lL/A2H1sJB4tGiXquH6QFlj5hwKl9D+0=", "PANiS//pLRdv5T6xID8ST6tO+0R74wFzpbIk+58Rh0c="];
+const allowed=[
+  "D5eG9FcbcyboNPIGQ5hDTH7SgRU2V0pqdFh63nAqwco=",
+  "JC0Ebz905vMalMV8SZBQLN3x7xu3TH1OjvPycsn7SK4=",
+  "hdVxpukAaC1lL/A2H1sJB4tGiXquH6QFlj5hwKl9D+0=",
+  "PANiS//pLRdv5T6xID8ST6tO+0R74wFzpbIk+58Rh0c=",
+  "PjMjEV3Xi5+oHH7JYFvROlK4DArYamz5WVxPcCnk6Tw="
+];
 const encode=s=>new TextEncoder().encode(s);
 async function verify(s){
  const key=await crypto.subtle.importKey('raw',encode(s),'PBKDF2',false,['deriveBits']);
