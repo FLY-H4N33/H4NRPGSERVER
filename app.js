@@ -471,7 +471,7 @@ $('#enter').addEventListener('click',()=>runIntro(false),{once:true});
 for(const el of [$('#replay'),$('.brand')])el.onclick=e=>{e.preventDefault();runIntro(true)};
 
 (()=>{
-const early=Date.parse('2026-12-24T00:00:00+09:00'),launch=Date.parse('2026-12-27T00:00:00+09:00');
+const early=Date.parse('2026-12-23T00:00:00+09:00'),launch=Date.parse('2026-12-26T00:00:00+09:00');
 const countBadge=$('#early strong');
 if(countBadge)countBadge.textContent=countBadge.textContent.replace(/\d+(?=\uBA85)/,'5');
 const deadlines=[early,launch],clocks=[$('#early'),$('#public')];
