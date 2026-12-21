@@ -3,5 +3,5 @@
 window.H4N_LINKS = {
   LITE: "https://github.com/FLY-H4N33/H4NRPGSERVER/releases/download/lite/H4N-Prominence-II-Lite-4.1.12-r3.zip",
   STANDARD: "https://github.com/FLY-H4N33/H4NRPGSERVER/releases/download/standard/H4N-Client-KO-4.1.12.zip",
-  SERVER: ""  // 예시 play.example.com:25565
+  SERVER: "h4nrpg.sjnode.kr"  // 예시 play.example.com:25565
 };
