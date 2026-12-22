@@ -471,7 +471,7 @@ $('#enter').addEventListener('click',()=>runIntro(false),{once:true});
 for(const el of [$('#replay'),$('.brand')])el.onclick=e=>{e.preventDefault();runIntro(true)};
 
 (()=>{
-const early=Date.parse('2026-12-23T00:00:00+09:00'),launch=Date.parse('2026-12-26T00:00:00+09:00');
+const early=Date.parse('2026-12-22T22:30:00+09:00'),launch=Date.parse('2026-12-26T00:00:00+09:00');
 const countBadge=$('#early strong');
 if(countBadge)countBadge.textContent=countBadge.textContent.replace(/\d+(?=\uBA85)/,'10');
 const deadlines=[early,launch],clocks=[$('#early'),$('#public')];
@@ -677,7 +677,7 @@ function render(){
  if(!stage)authenticated=false;
  host.value='';join.disabled=stage===0;join.textContent='접속하기';
  host.placeholder=['얼리 액세스 시작 후 공개됩니다','코드 인증 후 주소가 표시됩니다','서버 주소 등록 대기 중'][stage];
- note.textContent=['12월 24일 00시부터 접속할 수 있습니다.','얼리 액세스 참여자 9명만 접속할 수 있습니다.','정식 공개되었습니다.'][stage];
+ note.textContent=['12월 23일 22시 30분 부터 접속할 수 있습니다.','얼리 액세스 참여자 10명만 접속할 수 있습니다.','정식 공개되었습니다.'][stage];
  if(stage===2||authenticated)reveal();
  autoPlay();
 }
