@@ -677,7 +677,7 @@ function render(){
  if(!stage)authenticated=false;
  host.value='';join.disabled=stage===0;join.textContent='접속하기';
  host.placeholder=['얼리 액세스 시작 후 공개됩니다','코드 인증 후 주소가 표시됩니다','서버 주소 등록 대기 중'][stage];
- note.textContent=['12월 24일 00시부터 접속할 수 있습니다.','얼리 액세스 참여자 5명만 접속할 수 있습니다.','정식 공개되었습니다.'][stage];
+ note.textContent=['12월 24일 00시부터 접속할 수 있습니다.','얼리 액세스 참여자 9명만 접속할 수 있습니다.','정식 공개되었습니다.'][stage];
  if(stage===2||authenticated)reveal();
  autoPlay();
 }
