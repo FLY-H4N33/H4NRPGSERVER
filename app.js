@@ -473,7 +473,7 @@ for(const el of [$('#replay'),$('.brand')])el.onclick=e=>{e.preventDefault();run
 (()=>{
 const early=Date.parse('2026-12-23T00:00:00+09:00'),launch=Date.parse('2026-12-26T00:00:00+09:00');
 const countBadge=$('#early strong');
-if(countBadge)countBadge.textContent=countBadge.textContent.replace(/\d+(?=\uBA85)/,'5');
+if(countBadge)countBadge.textContent=countBadge.textContent.replace(/\d+(?=\uBA85)/,'10');
 const deadlines=[early,launch],clocks=[$('#early'),$('#public')];
 const animated=!matchMedia('(prefers-reduced-motion: reduce)').matches;
 const rosette=Array.from({length:120},(_,i)=>'<path transform="rotate('+i*3+' 150 150)" d="M150 14v'+(i%10===0?14:i%2?3:7)+'"/>').join('');
